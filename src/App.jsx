@@ -1,8 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
+const TODO_STORAGE_KEY = 'ai-todo-sprint-items'
+
 function App() {
-  const [todos, setTodos] = useState([])
+  const [todos, setTodos] = useState(() => {
+    try {
+      const savedTodos = localStorage.getItem(TODO_STORAGE_KEY)
+      if (!savedTodos) return []
+
+      const parsedTodos = JSON.parse(savedTodos)
+      if (!Array.isArray(parsedTodos)) return []
+
+      return parsedTodos.filter(
+        (todo) =>
+          todo &&
+          typeof todo.id === 'string' &&
+          typeof todo.text === 'string' &&
+          typeof todo.completed === 'boolean',
+      )
+    } catch {
+      return []
+    }
+  })
   const [newTodo, setNewTodo] = useState('')
   const [filter, setFilter] = useState('all')
   const activeCount = todos.filter((todo) => !todo.completed).length
@@ -11,6 +31,14 @@ function App() {
     if (filter === 'completed') return todo.completed
     return true
   })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(TODO_STORAGE_KEY, JSON.stringify(todos))
+    } catch {
+      // Storage can be unavailable or full; keep the in-memory todo list usable.
+    }
+  }, [todos])
 
   function addTodo(event) {
     event.preventDefault()

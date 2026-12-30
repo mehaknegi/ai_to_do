@@ -26,3 +26,9 @@ Update #file:src/App.css only—do not touch src/App.jsx.
 Style the filter buttons (All, Active, Completed) so they match the exact dark green background color and hover state of the Add button, with proper horizontal spacing (gap) between the buttons and comfortable padding. Keep the active filter visually distinct (e.g., solid dark green for active, light/outlined dark green for inactive).    
 
 
+## 4. Checkpoint 3 Prompt
+Read #file:PLAN.md and implement Checkpoint 3 only in #file:src/App.jsx.Requirements:• Persist todos in localStorage under the key "ai-todo-sprint-items".
+• Load initial todos safely using a lazy initializer in useState(() => ...) wrapped in try/catch so corrupted storage data never crashes the app.
+• Save to localStorage whenever todos changes.
+• Do NOT implement subtasks yet.
+
