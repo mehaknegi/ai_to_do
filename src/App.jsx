@@ -1,121 +1,93 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [todos, setTodos] = useState([])
+  const [newTodo, setNewTodo] = useState('')
+
+  function addTodo(event) {
+    event.preventDefault()
+    const text = newTodo.trim()
+
+    if (!text) return
+
+    setTodos((currentTodos) => [
+      ...currentTodos,
+      { id: crypto.randomUUID(), text, completed: false },
+    ])
+    setNewTodo('')
+  }
+
+  function toggleTodo(todoId) {
+    setTodos((currentTodos) =>
+      currentTodos.map((todo) =>
+        todo.id === todoId ? { ...todo, completed: !todo.completed } : todo,
+      ),
+    )
+  }
+
+  function deleteTodo(todoId) {
+    setTodos((currentTodos) =>
+      currentTodos.filter((todo) => todo.id !== todoId),
+    )
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="todo-page">
+      <section className="todo-app" aria-labelledby="todo-title">
+        <p className="eyebrow">A LITTLE MORE FOCUS</p>
+        <h1 id="todo-title">Today<span>.</span></h1>
+        <p className="intro">Make room for what matters.</p>
 
-      <div className="ticks"></div>
+        <form className="todo-form" onSubmit={addTodo}>
+          <label className="visually-hidden" htmlFor="new-todo">
+            Add a task
+          </label>
+          <input
+            id="new-todo"
+            type="text"
+            value={newTodo}
+            onChange={(event) => setNewTodo(event.target.value)}
+            placeholder="What needs doing?"
+            autoComplete="off"
+          />
+          <button type="submit" aria-label="Add task">
+            <span aria-hidden="true">+</span>
+          </button>
+        </form>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
+        {todos.length > 0 ? (
+          <ul className="todo-list">
+            {todos.map((todo) => (
+              <li className="todo-item" key={todo.id}>
+                <label className="todo-label">
+                  <input
+                    type="checkbox"
+                    checked={todo.completed}
+                    onChange={() => toggleTodo(todo.id)}
+                  />
+                  <span className="checkbox-mark" aria-hidden="true" />
+                  <span className={todo.completed ? 'todo-text completed' : 'todo-text'}>
+                    {todo.text}
+                  </span>
+                </label>
+                <button
+                  className="delete-button"
+                  type="button"
+                  onClick={() => deleteTodo(todo.id)}
+                  aria-label={`Delete ${todo.text}`}
+                  title="Delete task"
+                >
+                  <span aria-hidden="true">×</span>
+                </button>
+              </li>
+            ))}
           </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
+        ) : (
+          <p className="empty-state">Your list is clear. Add a task to begin.</p>
+        )}
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   )
 }
 
