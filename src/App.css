@@ -28,7 +28,8 @@
 }
 
 .todo-app {
-  width: min(100%, 520px);
+  width: min(100%, 610px);
+  box-sizing: border-box;
   padding: 42px 44px 38px;
   border: 1px solid #e8ece7;
   border-radius: 8px;

@@ -37,3 +37,9 @@ Read #file:PLAN.md and implement Checkpoint 4 only.Requirements:• Create a ded
 • In #file:src/App.jsx, add a "Smart Breakdown" button on each todo (show a brief "Breaking down..." loading state while running, and disable it while loading or if subtasks already exist).
 • Render generated subtasks indented below the parent todo, allowing each subtask to be toggled completed independently, and ensure subtasks persist in localStorage.
 • Style the Smart Breakdown button and nested subtasks cleanly in #file:src/App.css matching our dark green theme.
+
+## 6. QA Audit & Hardening Prompt
+Act as a Senior QA & React Engineer. Audit #file:src/App.jsx, #file:src/aiHelper.js, and #file:src/App.css for bugs, accessibility issues, or edge cases.Specifically check:1. What happens if a user deletes a todo while Smart Breakdown is still loading?
+2. What happens if a user enters a very long task title (does it overflow the card layout)?
+3. Are there any unused imports, dead CSS rules, or missing aria-label / keyboard accessibility attributes?
+Fix only genuine bugs or layout overflows cleanly without changing our core features or dark green theme.

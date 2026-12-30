@@ -152,7 +152,7 @@ function App() {
         </form>
 
         <div className="todo-toolbar">
-          <div className="todo-filters" aria-label="Filter tasks">
+          <div className="todo-filters" role="group" aria-label="Filter tasks">
             {['all', 'active', 'completed'].map((filterOption) => (
               <button
                 className={filter === filterOption ? 'filter-button selected' : 'filter-button'}
