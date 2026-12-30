@@ -14,3 +14,15 @@ Read `#file:PLAN.md` and implement **Checkpoint 1 only** in `#file:src/App.jsx` 
 - Display the list of todos with a checkbox/toggle to mark completed and a delete button.
 - Add clean, modern, minimal CSS in `src/App.css` centered on the page.
 - Do NOT implement filters, localStorage, or subtasks yet—keep it strictly to Checkpoint 1.
+
+## 3. Checkpoint 2 Prompt
+1. 
+Read #file:PLAN.md and implement Checkpoint 2 only in #file:src/App.jsx and #file:src/App.css.Requirements:
+	• Add filter buttons for All, Active, and Completed (highlight the currently active filter button).
+	• Display a clear counter showing how many active (uncompleted) tasks remain (e.g., "2 items left").
+	• Keep all Checkpoint 1 functionality intact. Do NOT implement localStorage or subtasks yet.
+
+Update #file:src/App.css only—do not touch src/App.jsx.
+Style the filter buttons (All, Active, Completed) so they match the exact dark green background color and hover state of the Add button, with proper horizontal spacing (gap) between the buttons and comfortable padding. Keep the active filter visually distinct (e.g., solid dark green for active, light/outlined dark green for inactive).    
+
+

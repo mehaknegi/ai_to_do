@@ -4,6 +4,13 @@ import './App.css'
 function App() {
   const [todos, setTodos] = useState([])
   const [newTodo, setNewTodo] = useState('')
+  const [filter, setFilter] = useState('all')
+  const activeCount = todos.filter((todo) => !todo.completed).length
+  const visibleTodos = todos.filter((todo) => {
+    if (filter === 'active') return !todo.completed
+    if (filter === 'completed') return todo.completed
+    return true
+  })
 
   function addTodo(event) {
     event.preventDefault()
@@ -56,9 +63,28 @@ function App() {
           </button>
         </form>
 
-        {todos.length > 0 ? (
+        <div className="todo-toolbar">
+          <div className="todo-filters" aria-label="Filter tasks">
+            {['all', 'active', 'completed'].map((filterOption) => (
+              <button
+                className={filter === filterOption ? 'filter-button selected' : 'filter-button'}
+                type="button"
+                key={filterOption}
+                onClick={() => setFilter(filterOption)}
+                aria-pressed={filter === filterOption}
+              >
+                {filterOption[0].toUpperCase() + filterOption.slice(1)}
+              </button>
+            ))}
+          </div>
+          <p className="active-count" aria-live="polite">
+            {activeCount} {activeCount === 1 ? 'item' : 'items'} left
+          </p>
+        </div>
+
+        {visibleTodos.length > 0 ? (
           <ul className="todo-list">
-            {todos.map((todo) => (
+            {visibleTodos.map((todo) => (
               <li className="todo-item" key={todo.id}>
                 <label className="todo-label">
                   <input
@@ -84,7 +110,11 @@ function App() {
             ))}
           </ul>
         ) : (
-          <p className="empty-state">Your list is clear. Add a task to begin.</p>
+          <p className="empty-state">
+            {todos.length === 0
+              ? 'Your list is clear. Add a task to begin.'
+              : `No ${filter} tasks to show.`}
+          </p>
         )}
       </section>
     </main>

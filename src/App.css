@@ -123,6 +123,44 @@
   line-height: 1;
 }
 
+.todo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.filter-button {
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: #fbfcfa;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease,
+    transform 150ms ease;
+}
+
+.filter-button.selected {
+  background: var(--accent);
+  color: #fff;
+}
+
+.filter-button:hover {
+  transform: translateY(-1px);
+  border-color: #2e634e;
+  background: #2e634e;
+  color: #fff;
+}
+
+.filter-button:focus-visible {
+  outline: 3px solid rgb(56 116 93 / 30%);
+  outline-offset: 2px;
+}
+
 .todo-list {
   margin: 0;
   padding: 0;
