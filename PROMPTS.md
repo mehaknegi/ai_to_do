@@ -32,3 +32,8 @@ Read #file:PLAN.md and implement Checkpoint 3 only in #file:src/App.jsx.Requirem
 • Save to localStorage whenever todos changes.
 • Do NOT implement subtasks yet.
 
+## 5. Checkpoint 4 Prompt
+Read #file:PLAN.md and implement Checkpoint 4 only.Requirements:• Create a dedicated #file:src/aiHelper.js exporting an async breakDownTask(taskText) function that simulates a short 400ms latency and returns 3 context-aware, actionable subtask strings based on keywords in taskText (with a sensible 3-step fallback for any task). Structure it cleanly with a clear comment showing where a live LLM API fetch call plugs in.
+• In #file:src/App.jsx, add a "Smart Breakdown" button on each todo (show a brief "Breaking down..." loading state while running, and disable it while loading or if subtasks already exist).
+• Render generated subtasks indented below the parent todo, allowing each subtask to be toggled completed independently, and ensure subtasks persist in localStorage.
+• Style the Smart Breakdown button and nested subtasks cleanly in #file:src/App.css matching our dark green theme.
